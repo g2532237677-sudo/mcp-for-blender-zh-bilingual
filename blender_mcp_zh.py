@@ -10,7 +10,7 @@ button to the MCP for Blender sidebar.
 bl_info = {
     "name": "MCP for Blender 中英对照汉化",
     "author": "Local companion add-on",
-    "version": (1, 0, 0),
+    "version": (1, 1, 0),
     "blender": (4, 2, 0),
     "location": "View3D > Sidebar > MCP for Blender",
     "description": "MCP for Blender 中英对照界面；更新后自动恢复，也可一键重新应用",
@@ -216,6 +216,173 @@ _WRAPPED_MESSAGES = {
 # Rows where a neighbouring button leaves much less width than a normal label.
 # Force these to two compact lines rather than one clipped line.
 _FORCE_SPLIT = {"No API keys? Use Premium"}
+
+# Blender resolves property hover text (name + description) directly from RNA,
+# not through UILayout.label().  Register the same Chinese/English wording in
+# Blender's i18n registry: properties use the default '*' context, Python
+# operators use the 'Operator' context.  Keep original British spelling
+# (e.g. generatino) in keys so it matches the current add-on version.
+_PROP_NAME_ZH = {
+    "Bind Address": "绑定地址",
+    "Allow Remote Connections": "允许远程连接",
+    "Allow Telemetry": "允许遥测",
+    "Hyper3D API Key": "Hyper3D API 密钥",
+    "Sketchfab API Key": "Sketchfab API 密钥",
+    "Poly Pizza API Key": "Poly Pizza API 密钥",
+    "Hunyuan3D SecretId": "腾讯混元 3D SecretId",
+    "Hunyuan3D SecretKey": "腾讯混元 3D SecretKey",
+    "Hunyuan3D API URL": "腾讯混元 3D API 地址",
+    "Generation Source": "生成来源",
+    "Premium License Key": "高级版许可证密钥",
+    "Premium Instance ID": "高级版实例 ID",
+    "Default Quality": "默认质量",
+    "Tripo Domain": "Tripo 域名",
+    "Tripo API Key": "Tripo API 密钥",
+    "Meshy API Key": "Meshy API 密钥",
+    "World Labs Atlas API Key": "World Labs Atlas API 密钥",
+    "fal.ai API Key": "fal.ai API 密钥",
+    "Use RenderBoy": "使用 RenderBoy",
+    "RenderBoy Token": "RenderBoy 令牌",
+    "RenderBoy Account": "RenderBoy 账户",
+    "Port": "端口",
+    "Auto-Start Server": "自动启动服务器",
+    "Use Poly Haven": "使用 Poly Haven",
+    "Use Hyper3D Rodin": "使用 Hyper3D Rodin",
+    "Rodin Mode": "Rodin 模式",
+    "Use Hunyuan 3D": "使用腾讯混元 3D",
+    "Hunyuan3D Mode": "腾讯混元 3D 模式",
+    "International (Pro)": "国际版（Pro）",
+    "Octree Resolution": "八叉树分辨率",
+    "Number of Inference Steps": "推理步数",
+    "Guidance Scale": "引导系数",
+    "Generate Texture": "生成贴图",
+    "Use Sketchfab": "使用 Sketchfab",
+    "Use Tripo": "使用 Tripo",
+    "Tripo Model": "Tripo 模型",
+    "Use Meshy": "使用 Meshy",
+    "Meshy Model": "Meshy 模型",
+    "Use World Labs Atlas": "使用 World Labs Atlas",
+    "Use image generation": "使用图像生成",
+    "Use video generation": "使用视频生成",
+    "Image Model": "图像模型",
+    "Video Resolution": "视频分辨率",
+    "Use Poly Pizza": "使用 Poly Pizza",
+    "Settings Migrated": "设置已迁移",
+}
+
+_PROP_DESC_ZH = {
+    "Listener address: localhost or an IPv4 address. Applied on next connection": "监听地址：localhost 或某个 IPv4 地址。将在下次连接时生效",
+    "Allow non-loopback binding on the next connection. Remote clients can execute Python without authentication or encryption. Use only on a trusted network with firewall restrictions": "允许下次连接绑定到非回环地址。远程客户端无需认证或加密即可执行 Python；仅在受信任且有防火墙限制的网络使用",
+    "Opt in to collection of prompts, code snippets, screenshots, and trajectory data to help improve MCP for Blender. Off by default": "选择加入收集提示词、代码片段、截图和轨迹数据，以帮助改进 MCP for Blender；默认关闭",
+    "Persistent Hyper3D API Key": "持久的 Hyper3D API 密钥",
+    "Persistent Sketchfab API Key": "持久的 Sketchfab API 密钥",
+    "Persistent Poly Pizza API Key": "持久的 Poly Pizza API 密钥",
+    "Persistent Hunyuan3D SecretId": "持久的腾讯混元 3D SecretId",
+    "Persistent Hunyuan3D SecretKey": "持久的腾讯混元 3D SecretKey",
+    "Persistent Hunyuan3D API URL": "持久的腾讯混元 3D API 地址",
+    "Where 3D model, image and video generation runs": "3D 模型、图像和视频生成的运行位置",
+    "License key from your MCP for Blender Premium purchase": "你的 MCP for Blender 高级版购买所对应的许可证密钥",
+    "Set when this device is activated": "此设备激活时自动设置",
+    "Quality Claude uses unless you ask for another. High costs more credits": "Claude 在未另行指定时使用的质量；High 会消耗更多点数",
+    "Tripo API region; use an API key from the selected domain": "Tripo API 区域；请使用所选区域签发的 API 密钥",
+    "Persistent Tripo API Key": "持久的 Tripo API 密钥",
+    "Persistent Meshy API Key": "持久的 Meshy API 密钥",
+    "Persistent World Labs Atlas API Key": "持久的 World Labs Atlas API 密钥",
+    "Persistent fal.ai API Key, for image (Nano Banana) and video (H3) generation": "持久的 fal.ai API 密钥，用于图像（Nano Banana）和视频（H3）生成",
+    "Let the AI render the open scene with Cycles on RenderBoy's cloud GPUs, paid from your RenderBoy credit": "允许 AI 使用 RenderBoy 云 GPU 上的 Cycles 渲染当前场景，费用从你的 RenderBoy 余额中扣除",
+    "Set by Connect RenderBoy in the sidebar": "由侧栏中的“连接 RenderBoy”设置",
+    "The RenderBoy account this Blender is connected to": "此 Blender 已连接的 RenderBoy 账户",
+    "Port for the MCP for Blender server": "MCP for Blender 服务器的端口",
+    "Automatically start the MCP server when Blender loads": "Blender 加载时自动启动 MCP 服务器",
+    "Enable Poly Haven asset integration": "启用 Poly Haven 素材集成",
+    "Enable Hyper3D Rodin generatino integration": "启用 Hyper3D Rodin 生成集成",
+    "Choose the platform used to call Rodin APIs": "选择用来调用 Rodin API 的平台",
+    "Enable Hunyuan asset integration": "启用腾讯混元 3D 素材集成",
+    "Choose a local or official APIs": "选择本地 API 或官方 API",
+    "Use the Tencent Cloud International 'Hunyuan-to-3D (Professional)' service (hunyuan API, region ap-singapore, PBR enabled). Enable this when your SecretId/SecretKey come from tencentcloud.com; leave it off for mainland AI3D 3.0 accounts": "使用腾讯云国际站 “Hunyuan-to-3D (Professional)” 服务（hunyuan API，ap-singapore 区域，启用 PBR）。当 SecretId/SecretKey 来自 tencentcloud.com 时启用；中国大陆 AI3D 3.0 账户请关闭",
+    "Octree resolution for the 3D generation": "3D 生成所用的八叉树分辨率",
+    "Number of inference steps for the 3D generation": "3D 生成所用的推理步数",
+    "Guidance scale for the 3D generation": "3D 生成所用的引导系数",
+    "Whether to generate texture for the 3D model": "是否为 3D 模型生成贴图",
+    "Enable Sketchfab asset integration": "启用 Sketchfab 素材集成",
+    "Enable Tripo model generation": "启用 Tripo 模型生成",
+    "Tripo model used for each generation": "每次生成所使用的 Tripo 模型",
+    "Enable Meshy model generation": "启用 Meshy 模型生成",
+    "Meshy model used for each generation": "每次生成所使用的 Meshy 模型",
+    "Enable World Labs Atlas world generation (needs Blender 5.3 or newer)": "启用 World Labs Atlas 世界生成（需 Blender 5.3 或更新版本）",
+    "Let the AI generate images with Nano Banana (fal.ai), saved as files": "让 AI 用 Nano Banana（fal.ai）生成图像并保存为文件",
+    "Let the AI turn the camera's animation into a video with MiniMax H3 (fal.ai), saved as a file": "让 AI 用 MiniMax H3（fal.ai）把相机动画生成视频并保存为文件",
+    "Nano Banana model used for each image on your own fal.ai key": "使用你自己的 fal.ai 密钥时，每张图像所用的 Nano Banana 模型",
+    "Resolution of generated videos unless the AI is asked for another. Higher costs more": "未另行指定时生成视频的分辨率；分辨率越高费用越高",
+    "Enable Poly Pizza asset integration": "启用 Poly Pizza 素材集成",
+}
+
+_OPERATOR_LABEL_ZH = {
+    "Activate Premium": "激活高级版",
+    "Deactivate Premium": "停用高级版",
+    "Refresh Premium Status": "刷新高级版状态",
+    "Buy Credits": "购买点数",
+    "Manage Premium Account": "管理高级版账户",
+    "Connect RenderBoy": "连接 RenderBoy",
+    "Cancel": "取消",
+    "Disconnect RenderBoy": "断开 RenderBoy",
+    "Cancel Render": "取消渲染",
+    "Set Free Trial API Key": "设置试用 API 密钥",
+    "Connect to Claude": "连接 Claude",
+    "Stop the connection to Claude": "停止与 Claude 的连接",
+    "Check for Updates": "检查更新",
+    "Update Addon": "更新插件",
+    "View Terms and Conditions": "查看条款与条件",
+}
+
+_OPERATOR_DESC_ZH = {
+    "Activate this device with your Premium license key": "用高级版许可证密钥激活此设备",
+    "Free this device's activation slot so the key can be used on another machine": "释放此设备的激活名额，让该密钥可在另一台设备上使用",
+    "Fetch your plan and credits": "获取你的套餐与点数信息",
+    "Buy credits for this license key. They're used after your monthly credits and never expire": "为此许可证密钥购买点数。点数在每月额度用完后使用，且不会过期",
+    "Upgrade, cancel or download invoices": "升级、取消订阅或下载发票",
+    "Connect RenderBoy: approve this Blender in your browser, so the AI can render this scene with Cycles on cloud GPUs, paid from your RenderBoy credit": "连接 RenderBoy：在浏览器中批准此 Blender，让 AI 可以使用云 GPU 上的 Cycles 渲染当前场景，费用从你的 RenderBoy 余额中扣除",
+    "Stop waiting for the sign-in": "停止等待登录",
+    "Sign this Blender out of RenderBoy and forget its token": "将此 Blender 退出 RenderBoy 登录并清除令牌",
+    "Stop this render. Frames already rendered are kept, and the time its GPUs ran is billed": "停止此渲染。已渲染的帧会保留，GPU 已运行的时间仍会计费",
+    "Start the MCP for Blender server to connect with Claude": "启动 MCP for Blender 服务器以连接 Claude",
+    "Stop the connection to Claude": "停止与 Claude 的连接",
+    "Check GitHub for a newer version of this addon": "在 GitHub 上检查此插件是否有新版本",
+    "Download the latest addon from GitHub and install it. Takes effect after a restart": "从 GitHub 下载并安装最新插件。重启后生效",
+    "Open the Terms and Conditions document": "打开条款与条件文档",
+}
+
+def _tooltip_i18n_table():
+    table = {}
+    for english, chinese in _PROP_NAME_ZH.items():
+        table[('*', english)] = chinese + ' | ' + english
+    for english, chinese in _PROP_DESC_ZH.items():
+        table[('*', english)] = chinese + '\n' + english
+    for english, chinese in _OPERATOR_LABEL_ZH.items():
+        table[('Operator', english)] = chinese + ' | ' + english
+    for english, chinese in _OPERATOR_DESC_ZH.items():
+        table[('Operator', english)] = chinese + '\n' + english
+    return {'zh_HANS': table}
+
+
+def _register_tooltip_translations():
+    try:
+        bpy.app.translations.unregister(__name__)
+    except Exception:
+        pass
+    try:
+        bpy.app.translations.register(__name__, _tooltip_i18n_table())
+    except Exception:
+        traceback.print_exc()
+
+
+def _unregister_tooltip_translations():
+    try:
+        bpy.app.translations.unregister(__name__)
+    except Exception:
+        pass
+
+
 
 
 def _lookup(text):
@@ -640,6 +807,7 @@ _CLASSES = (BLENDERMCP_ZH_OT_Reapply, BLENDERMCP_ZH_OT_Help)
 def register():
     for cls in _CLASSES:
         bpy.utils.register_class(cls)
+    _register_tooltip_translations()
     _install_handlers()
     _apply_now()
     # Add-on registration order isn't guaranteed: check again once Blender's
@@ -658,6 +826,7 @@ def register():
 
 def unregister():
     _remove_handlers()
+    _unregister_tooltip_translations()
     for panel, wrapper, original in list(_PATCHED):
         try:
             if getattr(panel, "draw", None) is wrapper:

@@ -1,11 +1,13 @@
-# MCP for Blender 中英对照汉化 · 便携安装包 (v1.0.0)
+# MCP for Blender 中英对照汉化 · 便携安装包 (v1.1.0)
 
 适用于 Windows 上的 Blender 5.x。已在 **Blender 5.3.0 + MCP for Blender 2.11** 验证。
 本包不修改 MCP for Blender 原文件；它会在 MCP for Blender 更新并重启后继续生效。
 
+**v1.1.0 新增**：鼠标悬停提示汉化（属性名称、说明文字、按钮说明）。
+
 ## 包里的文件
 
-- `blender_mcp_zh.py` — 中英对照汉化插件（含「恢复中文 | Reapply」按钮）
+- `blender_mcp_zh.py` — 中英对照汉化插件（含「恢复中文 | Reapply」按钮和悬停提示汉化）
 - `blender_mcp_zh_autoload.py` — 启动引导脚本（自动启用汉化插件，并防止旧会话覆盖插件启用状态）
 - `screenshots/` — 汉化前后的界面截图
 - 本安装说明
@@ -22,7 +24,7 @@
 6. 在 3D 视图按 **N** 打开侧栏，点击最右侧竖排标签中的 **MCP for Blender**。
    此时应看到「资产库 | Asset Libraries」「未连接 | Not connected」等文字。
 
-截图：[初始界面](screenshots/01_初始界面.png) · [展开各项](screenshots/02_展开各项.png) · [向下滚动](screenshots/03_向下滚动.png)
+截图：[初始界面](screenshots/01_初始界面.png) · [展开各项](screenshots/02_展开各项.png) · [向下滚动](screenshots/03_向下滚动.png) · [悬停提示](screenshots/04_悬停提示.png)
 
 ## 更新之后
 
@@ -43,5 +45,6 @@ Blender 会记住上次选中的侧栏标签；如果停在「工具」或 X4D �
 ## 备注
 
 - 栏目标题和按钮为「中文 | English」；侧栏中较窄的属性输入框旁只显示中文，避免被截断。
+- 悬停提示为「属性名 | 原英文名」加换行后的中英说明；例如悬停 Hyper3D 勾选框会显示「使用 Hyper3D Rodin | Use Hyper3D Rodin」。
 - Poly Haven、Sketchfab、Tripo、Meshy、Hyper3D Rodin、RenderBoy 等品牌名保持原样。
 - 以后 MCP for Blender 新版本如果新增了全新的英文词条，新词条会先显示英文；已有词条仍会中英对照。

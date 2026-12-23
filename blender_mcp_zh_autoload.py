@@ -33,10 +33,23 @@ def _ensure_companion_enabled():
 if os.environ.get("BLENDER_MCP_ZH_AUTOLOAD_TEST"):
     print("BlenderMCP-ZH: startup loader was imported")
 
-if not bpy.app.background:
+def register():
+    if bpy.app.background:
+        return
     try:
         # persistent=True is essential: without it the startup file load
         # clears the timer before it ever fires.
-        bpy.app.timers.register(_ensure_companion_enabled, first_interval=2.0, persistent=True)
+        if not bpy.app.timers.is_registered(_ensure_companion_enabled):
+            bpy.app.timers.register(_ensure_companion_enabled, first_interval=2.0, persistent=True)
     except Exception as exc:
         print("BlenderMCP-ZH: startup loader could not register timer:", exc)
+
+
+def unregister():
+    global _TRIED
+    try:
+        if bpy.app.timers.is_registered(_ensure_companion_enabled):
+            bpy.app.timers.unregister(_ensure_companion_enabled)
+    except Exception:
+        pass
+    _TRIED = False
